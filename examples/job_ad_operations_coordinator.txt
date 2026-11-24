@@ -1,0 +1,18 @@
+Operations Coordinator (fictional job ad)
+
+We are looking for an Operations Coordinator to keep our delivery operations running smoothly.
+
+Responsibilities
+- Coordinate daily dispatch and work cross-functional with warehouse and customer service teams
+- Track KPIs and build dashboards in Power BI or Excel
+- Improve processes through process mapping and workflow automation (Zapier or Make.com)
+- Maintain standard operating procedures and documentation
+- Manage inventory reconciliation and vendor management
+- Support audit and compliance reviews
+
+Requirements
+- 4+ years in operations or logistics
+- Strong Excel skills; Power BI is a plus
+- Experience with an ERP such as SAP or Odoo
+- SQL is a plus
+- Excellent communication, attention to detail and problem-solving

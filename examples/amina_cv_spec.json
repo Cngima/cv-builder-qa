@@ -1,0 +1,120 @@
+{
+  "_note": "Fictional example. Amina Wanjiru and every employer, number and contact detail below are invented.",
+  "output": "output/Amina Wanjiru_CV_Operations Coordinator_2026.docx",
+  "name": "Amina Wanjiru",
+  "tagline": "Operations Coordination  |  Process Improvement & Reporting  |  Workflow Automation",
+  "contacts": [
+    "+254 700 000 000",
+    "amina.wanjiru@example.com",
+    "Nairobi, Kenya"
+  ],
+  "linkedin": "https://www.linkedin.com/in/example",
+  "profile": "Operations coordinator with over six years in logistics and e-commerce, keeping multi-team workflows on schedule and making the numbers behind them visible. Raised on-time delivery to 94% at a growing parcel company and turned a five-hour weekly reporting task into an automated one. Comfortable owning the detail: standard operating procedures (SOPs), supplier follow-up, stock reconciliations and audit-ready records. Works calmly across drivers, warehouse staff and head office, and leaves every process documented for the next person.",
+  "competencies": [
+    "Operations Coordination",
+    "Process Mapping & Improvement",
+    "Key Performance Indicator (KPI) Reporting",
+    "Supplier & Vendor Follow-Up",
+    "Inventory & Stock Reconciliation",
+    "Workflow Automation",
+    "Documentation & SOPs",
+    "Cross-Team Communication",
+    "Audit Readiness"
+  ],
+  "skills": {
+    "Technical Skills": [
+      "Advanced Excel",
+      "Google Sheets",
+      "Zapier",
+      "Power BI",
+      "Odoo",
+      "Trello",
+      "Google Workspace"
+    ],
+    "Soft Skills": [
+      "Prioritisation",
+      "Attention to Detail",
+      "Problem-Solving",
+      "Stakeholder Communication",
+      "Coaching"
+    ]
+  },
+  "sections": [
+    {
+      "heading": "PROFESSIONAL EXPERIENCE",
+      "type": "experience",
+      "entries": [
+        {
+          "roles": [
+            {
+              "title": "Operations Coordinator",
+              "company": "Savanna Parcels Ltd  •  Nairobi",
+              "dates": "Mar 2023 – Present"
+            }
+          ],
+          "desc": "A fictional last-mile delivery company serving online retailers in Nairobi and Mombasa.",
+          "scope": "Dispatch team of 14, two warehouses, 40+ delivery riders",
+          "function": "Dispatch operations, reporting and process improvement",
+          "summary": "Keeps daily dispatch running on time and gives managers reliable numbers on delivery performance.",
+          "bullets": [
+            "Keep same-day dispatch on schedule by planning rider routes each morning and resolving blockers with warehouse leads before the first wave leaves.",
+            "Give managers a same-day view of late deliveries through a shared dashboard fed from the dispatch system and the riders' tracking sheet.",
+            "Reduce lost-parcel claims by running weekly stock reconciliations and following up every mismatch with the responsible shift.",
+            "Keep the team audit-ready by maintaining SOPs and delivery records that pass the quarterly internal review."
+          ],
+          "achievements": [
+            "Cut weekly report preparation from five hours to under one by automating the data pulls with Zapier and Google Sheets.",
+            "Raised on-time delivery from 86% to 94% in six months after mapping the dispatch process and removing two manual hand-offs."
+          ]
+        },
+        {
+          "roles": [
+            {
+              "title": "Logistics Assistant",
+              "company": "Rift Valley Supplies  •  Nakuru",
+              "dates": "Jan 2020 – Feb 2023"
+            }
+          ],
+          "desc": "A fictional wholesale distributor of household goods.",
+          "summary": "Supported purchasing and stock control for a busy wholesale warehouse.",
+          "bullets": [
+            "Kept stock levels accurate by recording deliveries and dispatches in Odoo the same day.",
+            "Shortened supplier response times by tracking open orders and following up overdue deliveries daily."
+          ],
+          "achievements": [
+            "Trained four new store clerks on stock procedures, cutting their time to work unsupervised to two weeks."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "EDUCATION",
+      "type": "diamond",
+      "items": [
+        {
+          "title": "Bachelor of Commerce, Logistics and Supply Chain Management",
+          "text": "Example University  |  2019"
+        }
+      ]
+    },
+    {
+      "heading": "ADDITIONAL INFORMATION",
+      "type": "leads",
+      "items": [
+        [
+          "Languages",
+          "English and Kiswahili"
+        ],
+        [
+          "Availability",
+          "One month's notice"
+        ]
+      ]
+    },
+    {
+      "heading": "REFEREES",
+      "type": "text",
+      "items": "Available upon request."
+    }
+  ]
+}

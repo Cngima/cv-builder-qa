@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cvbuilder"
+version = "1.0.0"
+description = "Build consistent house-style CVs and cover letters from JSON, then run automatic quality and ATS keyword checks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Carol Njogu" }]
+dependencies = ["python-docx>=1.1", "jsonschema>=4.20", "pypdf>=4.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+cvbuilder = "cvbuilder.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cvbuilder = ["data/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E702"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/cvbuilder/builder.py" = ["E501"]  # long WordprocessingML string literals read better unbroken

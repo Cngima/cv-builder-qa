@@ -1,0 +1,31 @@
+{
+  "project_and_operations": [
+    "project management", "programme management", "program management", "stakeholder management",
+    "risk management", "change management", "process improvement", "process mapping", "requirements gathering",
+    "documentation", "reporting", "dashboards", "KPI", "SLA", "Agile", "Scrum", "Kanban", "Waterfall",
+    "roadmap", "go-live", "onboarding", "implementation", "vendor management", "budgeting", "forecasting",
+    "resource allocation", "quality assurance", "standard operating procedures", "cross-functional",
+    "operations", "scheduling", "inventory", "procurement", "logistics", "compliance", "audit"
+  ],
+  "automation_and_ai": [
+    "automation", "workflow automation", "AI agents", "agentic", "prompt engineering", "RAG", "LLM",
+    "machine learning", "Claude", "ChatGPT", "OpenAI", "Codex", "Copilot", "Zapier", "Make.com", "n8n",
+    "Power Automate", "MCP", "API", "REST", "webhooks", "JSON", "integrations", "Google Apps Script",
+    "Python", "JavaScript", "SQL", "GitHub", "Git", "Docker", "no-code", "low-code"
+  ],
+  "systems_and_tools": [
+    "ERP", "CRM", "HubSpot", "Salesforce", "Zendesk", "Jira", "Confluence", "Asana", "Trello", "Monday.com",
+    "ClickUp", "Smartsheet", "Notion", "Slack", "Microsoft Teams", "Google Workspace", "Microsoft 365",
+    "Excel", "Power BI", "Tableau", "Looker", "Google Analytics", "SAP", "Odoo", "Oracle", "QuickBooks", "Canva"
+  ],
+  "commercial_and_customer": [
+    "sales", "business development", "account management", "key account", "customer success",
+    "customer service", "customer experience", "marketing", "campaigns", "lead generation", "pipeline",
+    "negotiation", "partnerships", "revenue", "retention"
+  ],
+  "people_and_soft_skills": [
+    "leadership", "team leadership", "mentoring", "coaching", "training", "communication",
+    "problem-solving", "attention to detail", "time management", "prioritisation", "prioritization",
+    "collaboration", "adaptability", "analytical"
+  ]
+}

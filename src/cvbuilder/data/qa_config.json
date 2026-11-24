@@ -1,0 +1,71 @@
+{
+  "_about": "Rules the QA checker enforces. Add a banned phrase, personal-data pattern or allowed acronym here; no code change needed.",
+  "page_limits": {
+    "cv": [
+      1,
+      3
+    ],
+    "cover_letter": [
+      1,
+      1
+    ]
+  },
+  "banned_phrases": {
+    "I am writing to apply": "cliché cover letter opener",
+    "results-driven": "generic opener",
+    "results driven": "generic opener",
+    "dynamic professional": "generic opener",
+    "passionate about": "generic opener",
+    "team player": "generic opener",
+    "Although I have not": "points out a gap",
+    "While my background is not": "points out a gap",
+    "I have not yet worked": "points out a gap",
+    "rather than a dedicated": "points out a gap",
+    "speaks to me": "obvious AI phrasing",
+    "above all": "obvious AI phrasing",
+    "I have found that": "obvious AI phrasing",
+    "that balance has defined": "obvious AI phrasing"
+  },
+  "personal_data_patterns": {
+    "\\bI\\.?\\s?D\\.?\\s*(No|Number)\\b": "ID number",
+    "\\bID\\s*No\\b": "ID number",
+    "Date of Birth|\\bDOB\\b": "date of birth",
+    "Marital Status|\\bMarried\\b|\\bSingle\\b": "marital status",
+    "P\\.?\\s?O\\.?\\s?Box": "full postal address (allowed only in a letter's recipient block)"
+  },
+  "acronyms_allowed_without_expansion": [
+    "CV",
+    "ICT",
+    "KES",
+    "PDF",
+    "HR",
+    "IT",
+    "ID",
+    "MS",
+    "USD",
+    "CEO",
+    "CFO",
+    "COO",
+    "UK",
+    "USA",
+    "EAT",
+    "KCSE",
+    "KCPE",
+    "BSc",
+    "MSc",
+    "MBA",
+    "PhD",
+    "RE",
+    "AM",
+    "PM",
+    "SME",
+    "NGO",
+    "CPR",
+    "AED",
+    "AI",
+    "BI",
+    "STATA",
+    "KPIs"
+  ],
+  "duplication_min_words": 6
+}

@@ -1,0 +1,18 @@
+{
+  "_note": "Fictional example. All names and details are invented.",
+  "output": "output/Amina Wanjiru_Cover Letter_Operations Coordinator_2026.docx",
+  "name": "Amina Wanjiru",
+  "town": "Nairobi, Kenya",
+  "phone": "+254 700 000 000",
+  "email": "amina.wanjiru@example.com",
+  "date": "24th November 2026",
+  "recipient": ["The Hiring Manager", "Example Logistics Limited", "Nairobi"],
+  "job_title": "Operations Coordinator",
+  "paragraphs": [
+    "I wish to express my interest in the position of Operations Coordinator as recently advertised. I have over six years of experience in logistics and e-commerce operations and hold a Bachelor of Commerce in Logistics and Supply Chain Management.",
+    "In my current role at Savanna Parcels, I plan daily dispatch for a team of 14 and more than 40 riders across two warehouses. I built a shared dashboard that shows managers late deliveries on the same day, and I automated our weekly reporting so it now takes under an hour instead of five. Over six months, on-time delivery rose from 86% to 94%.",
+    "Before that, at Rift Valley Supplies, I kept stock records accurate in Odoo, followed up suppliers on overdue orders and trained four new store clerks on our procedures.",
+    "Example Logistics Limited's focus on reliable, well-documented delivery matches the way I work, and I would welcome the chance to bring the same discipline to your operations team.",
+    "Attached is my CV for your consideration. I would welcome the opportunity to discuss my application further at your convenience. Thank you for your time and consideration."
+  ]
+}
