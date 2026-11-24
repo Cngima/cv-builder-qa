@@ -29,3 +29,10 @@ jobs:
           cvbuilder build examples/amina_cv_spec.json
           cvbuilder letter examples/amina_cover_letter_spec.json
           cvbuilder qa --cv "examples/output/Amina Wanjiru_CV_Operations Coordinator_2026.docx" --letter "examples/output/Amina Wanjiru_Cover Letter_Operations Coordinator_2026.docx" --no-pdf --strict
+      - name: Learning loop smoke test
+        run: |
+          cvbuilder init --workspace /tmp/ws
+          cvbuilder lesson add --workspace /tmp/ws --client "Test" --deliverable CV --changed "x" --why "y" --lesson "z" --tags demo --propose-title "No 'calmly'" --propose-text "Cut soft adverbs" --auto "banned_phrase:calmly"
+          cvbuilder rule approve CV-005 --reason "CI check" --workspace /tmp/ws
+          cvbuilder qa --cv "examples/output/Amina Wanjiru_CV_Operations Coordinator_2026.docx" --no-pdf --workspace /tmp/ws
+          cvbuilder review --month "$(date +%Y-%m)" --workspace /tmp/ws

@@ -1,5 +1,5 @@
 {
-  "_about": "Rules the QA checker enforces. Add a banned phrase, personal-data pattern or allowed acronym here; no code change needed.",
+  "_about": "Rules the QA checker enforces. Values start with the rule ID from the rules register (rules.json), so each issue in a QA report can be traced to its rule.",
   "page_limits": {
     "cv": [
       1,
@@ -11,27 +11,27 @@
     ]
   },
   "banned_phrases": {
-    "I am writing to apply": "cliché cover letter opener",
-    "results-driven": "generic opener",
-    "results driven": "generic opener",
-    "dynamic professional": "generic opener",
-    "passionate about": "generic opener",
-    "team player": "generic opener",
-    "Although I have not": "points out a gap",
-    "While my background is not": "points out a gap",
-    "I have not yet worked": "points out a gap",
-    "rather than a dedicated": "points out a gap",
-    "speaks to me": "obvious AI phrasing",
-    "above all": "obvious AI phrasing",
-    "I have found that": "obvious AI phrasing",
-    "that balance has defined": "obvious AI phrasing"
+    "I am writing to apply": "CL-001: cliché cover letter opener",
+    "results-driven": "U-002: generic opener",
+    "results driven": "U-002: generic opener",
+    "dynamic professional": "U-002: generic opener",
+    "passionate about": "U-002: generic opener",
+    "team player": "U-002: generic opener",
+    "Although I have not": "CL-002: points out a gap",
+    "While my background is not": "CL-002: points out a gap",
+    "I have not yet worked": "CL-002: points out a gap",
+    "rather than a dedicated": "CL-002: points out a gap",
+    "speaks to me": "U-003: obvious AI phrasing",
+    "above all": "U-003: obvious AI phrasing",
+    "I have found that": "U-003: obvious AI phrasing",
+    "that balance has defined": "U-003: obvious AI phrasing"
   },
   "personal_data_patterns": {
-    "\\bI\\.?\\s?D\\.?\\s*(No|Number)\\b": "ID number",
-    "\\bID\\s*No\\b": "ID number",
-    "Date of Birth|\\bDOB\\b": "date of birth",
-    "Marital Status|\\bMarried\\b|\\bSingle\\b": "marital status",
-    "P\\.?\\s?O\\.?\\s?Box": "full postal address (allowed only in a letter's recipient block)"
+    "\\bI\\.?\\s?D\\.?\\s*(No|Number)\\b": "U-004: ID number",
+    "\\bID\\s*No\\b": "U-004: ID number",
+    "Date of Birth|\\bDOB\\b": "U-004: date of birth",
+    "Marital Status|\\bMarried\\b|\\bSingle\\b": "U-004: marital status",
+    "P\\.?\\s?O\\.?\\s?Box": "U-004: full postal address (allowed only in a letter's recipient block)"
   },
   "acronyms_allowed_without_expansion": [
     "CV",

@@ -27,11 +27,27 @@ from . import pdf
 EM_DASH = chr(0x2014)
 
 
+# Rule behind each check, for checks whose rule is not written into the config value itself.
+CHECK_RULES = {
+    "Em dash": "U-001",
+    "Acronym": "U-005",
+    "Unconfirmed fact still in document": "U-006",
+    "Profile repeats experience": "CV-001",
+    "Repeated phrase in experience": "CV-002",
+    "Fidelity": "CV-004",
+    "Copies the CV word for word": "CL-003",
+    ("Page count", "CV"): "CV-003",
+    ("Page count", "Letter"): "CL-004",
+}
+RULE_PREFIX = re.compile(r"^([A-Z]{1,3}-\d{3}):\s*")
+
+
 @dataclass
 class Issue:
     document: str
     check: str
     detail: str
+    rule_id: str | None = None
 
 
 @dataclass
@@ -39,16 +55,24 @@ class QAResult:
     issues: list[Issue] = field(default_factory=list)
     info: list[str] = field(default_factory=list)
 
-    def add(self, document: str, check: str, detail: str) -> None:
-        self.issues.append(Issue(document, check, detail))
+    def add(self, document: str, check: str, detail: str, rule_id: str | None = None) -> None:
+        rule_id = rule_id or CHECK_RULES.get((check, document)) or CHECK_RULES.get(check)
+        self.issues.append(Issue(document, check, detail, rule_id))
 
     def to_markdown(self) -> str:
         lines = ["# QA Report", ""] + [f"- {x}" for x in self.info] + [""]
         if not self.issues:
             lines.append("No issues found.")
         else:
-            lines += [f"{len(self.issues)} item(s) to review:", "", "| Document | Check | Detail |", "|---|---|---|"]
-            lines += [f"| {i.document} | {i.check} | {i.detail.replace('|', '/')} |" for i in self.issues]
+            lines += [
+                f"{len(self.issues)} item(s) to review:",
+                "",
+                "| Document | Rule | Check | Detail |",
+                "|---|---|---|---|",
+            ]
+            lines += [
+                f"| {i.document} | {i.rule_id or ''} | {i.check} | {i.detail.replace('|', '/')} |" for i in self.issues
+            ]
         return "\n".join(lines) + "\n"
 
 
@@ -119,13 +143,15 @@ def check_common(label: str, paras: list[str], cfg: dict, res: QAResult, letter:
             res.add(label, "Em dash", t[:120])
     for phrase, why in cfg["banned_phrases"].items():
         if phrase.lower() in text.lower():
-            res.add(label, "Banned phrase", f'"{phrase}" ({why})')
+            m = RULE_PREFIX.match(why)
+            res.add(label, "Banned phrase", f'"{phrase}" ({RULE_PREFIX.sub("", why)})', m.group(1) if m else None)
     for pat, why in cfg["personal_data_patterns"].items():
         for t in paras:
             if re.search(pat, t, re.I):
                 if letter and "Box" in t and "Box" in pat:
                     continue  # a postal address is allowed in a letter's recipient block
-                res.add(label, "Personal data", f"{why}: {t[:100]}")
+                m = RULE_PREFIX.match(why)
+                res.add(label, "Personal data", f"{RULE_PREFIX.sub('', why)}: {t[:100]}", m.group(1) if m else None)
     allowed = set(cfg["acronyms_allowed_without_expansion"])
     body = "\n".join(t for t in paras[1:] if not is_heading(t))  # skip the name line and headings
     seen = set()

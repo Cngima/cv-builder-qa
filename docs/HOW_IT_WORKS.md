@@ -26,6 +26,21 @@ The cover letter uses python-docx instead, because a letter is simple paragraphs
 
 The checker only reports. It never edits a document, so a person always makes the final call.
 
+## "How do the checks get better over time?"
+
+Through the learning loop in `learning.py`. After every round of edits, I log a lesson: what was changed, why, what to do differently, and a few tags. If the lesson suggests a rule, it's added to the rules register as *proposed*, with the lesson attached as evidence.
+
+Once a month, `cvbuilder review` reads the lessons and the recorded QA runs and reports:
+
+- rules that were broken in two or more QA runs (a sign the drafting habit needs fixing, not just the check),
+- acronyms that keep being flagged, which may belong on the allowed list,
+- tags that keep recurring in lessons with no rule covering them,
+- proposed rules still waiting for a decision, flagging any older than 30 days.
+
+The review only reports. A person approves or rejects each rule with a reason, and that decision goes into a decision log. If an approved rule can be checked automatically (a banned phrase, a personal-data pattern, an allowed acronym), approval writes it into the workspace's `qa_config.json`. From the next QA run it is enforced, and the report cites its rule ID. Retiring a rule removes its check again.
+
+This is the same pattern as human-in-the-loop improvement for AI systems: observe the errors, find the patterns, let a person decide, then make the fix systematic and traceable.
+
 ## "Why is the ATS scorer not using AI?"
 
 Keyword coverage is a matching problem, and rules do it well: they're free, run offline and give the same answer every time, which makes them easy to test. The scorer:
@@ -38,7 +53,7 @@ The limit is that it matches words, not meaning. Semantic matching would need em
 
 ## "How do you know it works?"
 
-There are 34 automated tests (`tests/`). Each QA rule has a test that injects the exact problem into a clean example CV and checks that it is caught. There are also tests for schema errors, document structure, the CLI, ATS extraction edge cases (plurals, whole-word matching, stoplisted acronyms) and page counts. GitHub Actions runs the tests and a lint check on every push.
+There are 55 automated tests (`tests/`). Each QA rule has a test that injects the exact problem into a clean example CV and checks that it is caught. There are also tests for schema errors, document structure, the CLI, ATS extraction edge cases (plurals, whole-word matching, stoplisted acronyms), page counts, and the learning loop: rule IDs, approval adding a check, retirement removing it, invalid decisions refused, and the monthly review staying read-only. GitHub Actions runs the tests and a lint check on every push.
 
 ## "What would you improve next?"
 

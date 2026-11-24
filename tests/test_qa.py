@@ -88,4 +88,11 @@ def test_custom_config_is_used(tmp_path, built_cv):
 def test_report_markdown_lists_issues(tmp_path, cv_spec):
     cv_spec["profile"] += " Team player."
     md = qa.run_qa(cv=build(tmp_path, cv_spec), measure_pages=False).to_markdown()
-    assert "| CV | Banned phrase |" in md
+    assert "| CV | U-002 | Banned phrase |" in md
+
+
+def test_issues_carry_rule_ids(tmp_path, cv_spec):
+    cv_spec["profile"] += " Reliable " + chr(0x2014) + " always. Uses WMS daily."
+    res = qa.run_qa(cv=build(tmp_path, cv_spec), measure_pages=False)
+    ids = {i.check: i.rule_id for i in res.issues}
+    assert ids["Em dash"] == "U-001" and ids["Acronym"] == "U-005"

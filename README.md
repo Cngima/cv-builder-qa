@@ -4,6 +4,8 @@
 
 A small Python tool that turns a structured JSON spec into a polished Word CV or cover letter, then checks the result the way an experienced editor would: banned phrases, personal data, unexplained acronyms, repeated wording, page count, facts lost from the original CV, and keyword coverage against a job ad.
 
+It also runs a **learning loop**: every edit round is logged as a lesson, a monthly review finds the mistakes that keep coming back, and a rule a person approves becomes an automatic check from the next run.
+
 I built it for **Lynn Resumes**, my CV writing business in Kenya. After more than 400 CVs since 2022, the two things that cost the most time were keeping every document in exactly the same layout and catching the same mistakes over and over. This tool does both, so editing time goes into the content.
 
 ![Example CV built by cvbuilder](docs/images/example-cv-1.png)
@@ -19,6 +21,9 @@ I built it for **Lynn Resumes**, my CV writing business in Kenya. After more tha
 | `cvbuilder validate spec.json` | Checks a spec against its JSON Schema and lists every problem, before anything is built. |
 | `cvbuilder qa --cv cv.docx --letter letter.docx` | Runs the quality checks below and prints a report (`--out` saves it, `--strict` fails on any issue). |
 | `cvbuilder ats --cv cv.docx --job job.txt` | Scores the CV's coverage of the job ad's key terms and lists what is matched and missing. |
+| `cvbuilder lesson add ...` | Logs a lesson from an edit round, optionally proposing a rule. |
+| `cvbuilder rule approve CV-005 --reason "..."` | Approves, rejects or retires a rule; logs the decision and updates the automatic checks. |
+| `cvbuilder review --month 2026-11` | Monthly review: rules broken repeatedly, patterns in lessons with no rule yet, rules waiting for a decision. |
 
 ## Quality checks
 
@@ -34,7 +39,50 @@ I built it for **Lynn Resumes**, my CV writing business in Kenya. After more tha
 | Fidelity | Figures and years in the original CV that went missing in the rewrite |
 | Unconfirmed facts | Facts listed as "Unconfirmed" in a notes file that still appear in the documents |
 
-The rules live in [`qa_config.json`](src/cvbuilder/data/qa_config.json), so adding a banned phrase or an allowed acronym is a config change, not a code change.
+The rules live in [`qa_config.json`](src/cvbuilder/data/qa_config.json), so adding a banned phrase or an allowed acronym is a config change, not a code change. Every issue in a QA report names the rule it breaks (for example `U-002` for a generic opener), so each finding can be traced back to the lesson that created the rule.
+
+## The learning loop
+
+Automatic checks only stay useful if they keep up with the mistakes people actually make. The learning loop turns editing feedback into new checks, with a person approving every change.
+
+```mermaid
+flowchart LR
+    E[Edit round] --> L[Lesson logged<br/>what changed, why, tags]
+    L --> P[Proposed rule<br/>with evidence]
+    Q[QA runs recorded<br/>issue by issue] --> M
+    L --> M[Monthly review<br/>read-only]
+    M --> P
+    P --> D{Human decision<br/>approve or reject}
+    D -- approved --> C[qa_config.json<br/>automatic check]
+    D --> G[Decision log<br/>who, when, why]
+    C --> Q
+```
+
+A workspace is a folder of plain JSON files that anyone can read and version:
+
+| File | Holds |
+|---|---|
+| `rules.json` | The rules register: ID, title, rule text, status (proposed, approved, rejected, retired), the lessons behind it, and its automatic check if it has one |
+| `lessons.jsonl` | One lesson per edit round: client or pseudonym, deliverable, what changed, why, the lesson and tags |
+| `decisions.jsonl` | Every approve, reject and retire decision, with the date, who decided and the reason |
+| `qa_history.jsonl` | Every QA run made with `--workspace`, issue by issue, with rule IDs |
+| `qa_config.json` | The workspace's own automatic checks, changed only when a rule with a check is approved or retired |
+
+```bash
+cvbuilder init --workspace qa_workspace
+cvbuilder lesson add --workspace qa_workspace --client "Client C" --deliverable "Cover letter" \
+  --changed "Removed 'going forward' twice" --why "Filler that weakens the close" \
+  --lesson "Cut filler phrases from closing paragraphs" --tags tone \
+  --propose-title "No 'going forward'" --propose-text "Cut this filler phrase." --category universal \
+  --auto "banned_phrase:going forward"
+cvbuilder rule approve U-007 --reason "Removed in three letters this month" --by Carol --workspace qa_workspace
+cvbuilder qa --cv cv.docx --workspace qa_workspace      # now flags "going forward" as U-007, and records the run
+cvbuilder review --month 2026-11 --workspace qa_workspace
+```
+
+The review is read-only and never changes a rule. It reports rules broken in two or more QA runs, acronyms that keep being flagged (candidates for the allowed list), lesson tags that recur with no rule covering them, and proposed rules waiting for a decision, flagging any older than 30 days. See the [sample workspace](examples/qa_workspace/) and its [November review](examples/qa_workspace/reviews/2026-11%20Rules%20Review.md), built from fictional entries.
+
+Real lessons often name clients, so the default `qa_workspace/` folder is git-ignored and real logs stay private.
 
 ## ATS keyword scoring
 
@@ -122,10 +170,11 @@ src/cvbuilder/
   schema.py    JSON Schemas and readable validation errors
   qa.py        quality checks
   ats.py       keyword extraction and coverage
+  learning.py  lessons, rules register, decisions, QA history, monthly review
   pdf.py       LibreOffice PDF export and page counting
   cli.py       the cvbuilder command
-  data/        base template, QA rules, ATS lexicon
-examples/      fictional specs, job ad and built outputs
+  data/        base template, QA rules, seed rules register, ATS lexicon
+examples/      fictional specs, job ad, built outputs and a sample learning-loop workspace
 tests/         pytest suite (runs in CI on every push)
 ```
 

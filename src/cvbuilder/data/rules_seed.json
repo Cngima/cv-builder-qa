@@ -1,0 +1,16 @@
+[
+  {"id": "U-001", "category": "universal", "title": "No em dashes", "text": "Use commas, colons or full stops instead of em dashes in every document.", "check": "Em dash"},
+  {"id": "U-002", "category": "universal", "title": "No generic openers", "text": "Evidence every claim instead of using stock phrases such as results-driven or team player.", "check": "Banned phrase"},
+  {"id": "U-003", "category": "universal", "title": "No obvious AI phrasing", "text": "Write plainly; avoid phrases that read as machine-written.", "check": "Banned phrase"},
+  {"id": "U-004", "category": "universal", "title": "No personal data", "text": "No ID numbers, date of birth, marital status or full postal address.", "check": "Personal data"},
+  {"id": "U-005", "category": "universal", "title": "Spell out acronyms on first use", "text": "Write the full form with the acronym in brackets the first time it appears.", "check": "Acronym"},
+  {"id": "U-006", "category": "universal", "title": "Unconfirmed facts stay out", "text": "A fact added beyond the original CV stays out of the final document until the client confirms it.", "check": "Unconfirmed fact still in document"},
+  {"id": "CV-001", "category": "cv", "title": "The profile summarises, it does not repeat", "text": "The profile states readiness and strongest proof; it does not copy lines from the experience section.", "check": "Profile repeats experience"},
+  {"id": "CV-002", "category": "cv", "title": "Vary the wording across roles", "text": "The same phrase should not open or fill bullets in several roles.", "check": "Repeated phrase in experience"},
+  {"id": "CV-003", "category": "cv", "title": "Stay within the page limit", "text": "CVs stay within the configured page range.", "check": "Page count", "document": "CV"},
+  {"id": "CV-004", "category": "cv", "title": "Keep every figure from the original", "text": "A rewrite never drops a number, percentage or year from the client's original CV.", "check": "Fidelity"},
+  {"id": "CL-001", "category": "letter", "title": "No cliché opening line", "text": "Never open a cover letter with 'I am writing to apply'.", "check": "Banned phrase"},
+  {"id": "CL-002", "category": "letter", "title": "Never point out a gap", "text": "A cover letter never states a missing qualification or a sector the candidate has not worked in.", "check": "Banned phrase"},
+  {"id": "CL-003", "category": "letter", "title": "The letter adds to the CV", "text": "A cover letter does not copy CV lines word for word.", "check": "Copies the CV word for word"},
+  {"id": "CL-004", "category": "letter", "title": "One page", "text": "A cover letter fits on one page.", "check": "Page count", "document": "Letter"}
+]
