@@ -30,7 +30,7 @@
     "\\bI\\.?\\s?D\\.?\\s*(No|Number)\\b": "U-004: ID number",
     "\\bID\\s*No\\b": "U-004: ID number",
     "Date of Birth|\\bDOB\\b": "U-004: date of birth",
-    "Marital Status|\\bMarried\\b|\\bSingle\\b": "U-004: marital status",
+    "Marital Status|\\b(Married|Single)\\b\\s*($|[,;|])": "U-004: marital status",
     "P\\.?\\s?O\\.?\\s?Box": "U-004: full postal address (allowed only in a letter's recipient block)"
   },
   "acronyms_allowed_without_expansion": [

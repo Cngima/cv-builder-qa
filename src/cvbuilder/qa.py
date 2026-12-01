@@ -153,7 +153,8 @@ def check_common(label: str, paras: list[str], cfg: dict, res: QAResult, letter:
                 m = RULE_PREFIX.match(why)
                 res.add(label, "Personal data", f"{RULE_PREFIX.sub('', why)}: {t[:100]}", m.group(1) if m else None)
     allowed = set(cfg["acronyms_allowed_without_expansion"])
-    body = "\n".join(t for t in paras[1:] if not is_heading(t))  # skip the name line and headings
+    # Skip the name line, headings and a letter's subject line ("RE: APPLICATION FOR ...").
+    body = "\n".join(t for t in paras[1:] if not is_heading(t) and not t.startswith("RE:"))
     seen = set()
     for m in re.finditer(r"(?<![A-Za-z])([A-Z][A-Z&]{1,7})(?:s)?(?![A-Za-z])", body):
         acr = m.group(1)

@@ -96,3 +96,22 @@ def test_issues_carry_rule_ids(tmp_path, cv_spec):
     res = qa.run_qa(cv=build(tmp_path, cv_spec), measure_pages=False)
     ids = {i.check: i.rule_id for i in res.issues}
     assert ids["Em dash"] == "U-001" and ids["Acronym"] == "U-005"
+
+
+def test_marital_status_only_matches_a_status_not_ordinary_words():
+    import json
+    import re
+    from importlib import resources
+
+    cfg = json.loads((resources.files("cvbuilder") / "data" / "qa_config.json").read_text(encoding="utf-8"))
+    pat = next(p for p, why in cfg["personal_data_patterns"].items() if "marital" in why)
+    for text in ["Marital Status: Single", "Single", "Married, two children"]:
+        assert re.search(pat, text, re.I), text
+    for text in ["Built a single-source-of-truth tracker.", "Gave managers a single view of risk."]:
+        assert not re.search(pat, text, re.I), text
+
+
+def test_letter_subject_line_is_not_read_as_acronyms(built_letter):
+    res = qa.run_qa(letter=str(built_letter), measure_pages=False)
+    flagged = {i.detail.split()[0] for i in res.issues if i.check == "Acronym"}
+    assert not flagged & {"FOR", "THE", "POSITION", "OF", "APPLICATION"}
