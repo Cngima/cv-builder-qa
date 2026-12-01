@@ -6,6 +6,12 @@ from jsonschema import Draft202012Validator
 
 _str = {"type": "string", "minLength": 1}
 _str_list = {"type": "array", "items": _str}
+LINK = {
+    "type": "object",
+    "required": ["text", "url"],
+    "properties": {"text": _str, "url": {"type": "string", "pattern": "^(https?://|mailto:)"}},
+    "additionalProperties": False,
+}
 
 ROLE = {
     "type": "object",
@@ -51,7 +57,11 @@ SECTION = {
                         "items": {
                             "type": "object",
                             "required": ["title"],
-                            "properties": {"title": _str, "text": {"anyOf": [{"type": "string"}, _str_list]}},
+                            "properties": {
+                                "title": _str,
+                                "text": {"anyOf": [{"type": "string"}, _str_list]},
+                                "link": LINK,
+                            },
                         },
                     }
                 },
@@ -96,7 +106,7 @@ CV_SCHEMA = {
         "output": {"type": "string"},
         "name": _str,
         "tagline": {"type": "string"},
-        "contacts": {"type": "array", "items": _str, "minItems": 1},
+        "contacts": {"type": "array", "items": {"anyOf": [_str, LINK]}, "minItems": 1},
         "linkedin": {"type": "string", "pattern": "^https?://"},
         "profile": {"anyOf": [_str, _str_list]},
         "competencies": {"type": "array", "items": _str, "maxItems": 15},

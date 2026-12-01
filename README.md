@@ -16,7 +16,7 @@ I built it for **Lynn Resumes**, my CV writing business in Kenya. After more tha
 
 | Command | What it does |
 |---|---|
-| `cvbuilder build spec.json --pdf` | Builds a CV in the house layout: three-colour palette, competencies grid, per-role Key Achievements, grey role separators, clickable LinkedIn link. Optional PDF export. |
+| `cvbuilder build spec.json --pdf` | Builds a CV in the house layout: three-colour palette, competencies grid, per-role Key Achievements, grey role separators, clickable links in the contact line and on diamond items. Optional PDF export. |
 | `cvbuilder letter spec.json --pdf` | Builds a plain, formal one-page cover letter. |
 | `cvbuilder validate spec.json` | Checks a spec against its JSON Schema and lists every problem, before anything is built. |
 | `cvbuilder qa --cv cv.docx --letter letter.docx` | Runs the quality checks below and prints a report (`--out` saves it, `--strict` fails on any issue). |
@@ -135,10 +135,19 @@ A CV spec is one JSON file. The full rules are in [`schema.py`](src/cvbuilder/sc
        "summary": "...", "bullets": ["..."], "achievements": ["..."]}
     ]},
     {"heading": "EDUCATION", "type": "diamond", "items": [{"title": "...", "text": "..."}]},
+    {"heading": "PROJECTS", "type": "diamond", "items": [
+      {"title": "Report Bot (2026)", "text": "One line on what it does.",
+       "link": {"text": "github.com/you/report-bot", "url": "https://github.com/you/report-bot"}}]},
     {"heading": "ADDITIONAL INFORMATION", "type": "leads", "items": [["Languages", "English and Kiswahili"]]}
   ]
 }
 ```
+
+**Links.** Any `contacts` item can be a link instead of plain text, for example
+`{"text": "GitHub", "url": "https://github.com/you"}`, and any `diamond` item can carry a
+`link` that is shown after its last text line. Links must start with `http://`, `https://` or
+`mailto:`. The older `linkedin` field still works and adds a "LinkedIn" link after the second
+contact item.
 
 Section types: `experience`, `diamond` (education, certifications, referees), `bullets`, `leads` (label + text), `labels` (grouped lists) and `text`.
 

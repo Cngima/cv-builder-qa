@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cvbuilder"
-version = "1.0.0"
+version = "1.1.0"
 description = "Build consistent house-style CVs and cover letters from JSON, then run automatic quality and ATS keyword checks."
 readme = "README.md"
 requires-python = ">=3.10"

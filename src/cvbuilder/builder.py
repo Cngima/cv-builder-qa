@@ -28,6 +28,41 @@ def esc(t):
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def esc_attr(t):
+    return esc(t).replace('"', "&quot;")
+
+
+HYPERLINK_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+
+
+class Links:
+    """Collects external hyperlinks while the document is built, one relationship id each."""
+
+    def __init__(self):
+        self.targets: list[tuple[str, str]] = []
+
+    def add(self, url):
+        for rid, target in self.targets:
+            if target == url:
+                return rid
+        rid = f"rIdLink{len(self.targets) + 1}"
+        self.targets.append((rid, url))
+        return rid
+
+    def relationships(self):
+        return "".join(
+            f'<Relationship Id="{rid}" Type="{HYPERLINK_REL}" Target="{esc_attr(url)}" TargetMode="External"/>'
+            for rid, url in self.targets
+        )
+
+
+def hyperlink(text, url, links, size=19):
+    """A clickable run (blue, underlined). Without a link registry it renders as plain text."""
+    if links is None:
+        return run(text, color=BLUE, size=size)
+    return f'<w:hyperlink r:id="{links.add(url)}">{run(text, color=BLUE, size=size, underline=True)}</w:hyperlink>'
+
+
 def run(t, color=INK, size=19, bold=False, italic=False, underline=False, font=CAL):
     rpr = font + ("<w:b/><w:bCs/>" if bold else "") + ("<w:i/><w:iCs/>" if italic else "")
     rpr += f'<w:color w:val="{color}"/>' + (f'<w:sz w:val="{size}"/><w:szCs w:val="{size}"/>' if size else "")
@@ -50,9 +85,13 @@ def tagline(t):
     return para(run(t, color=BLUE, size=20), after=40, jc="center")
 
 
-def contact_line(parts, linkedin=None):
+def contact_line(parts, linkedin=None, links=None):
+    """Contact items in order. Each is plain text or {"text": ..., "url": ...} (a clickable link).
+    The legacy `linkedin` URL is still inserted as a "LinkedIn" link after the second item."""
     sep = run("  |  ", color=BLUE)
-    items = [run(p, color=GREY) for p in parts]
+    items = [
+        hyperlink(p["text"], p["url"], links) if isinstance(p, dict) else run(p, color=GREY) for p in parts
+    ]
     if linkedin:
         items.insert(
             2 if len(items) >= 2 else len(items),
@@ -208,16 +247,30 @@ def experience_section(entries):
     return out
 
 
-def section(sec):
+def diamond_item(it, links=None):
+    """Bold title, then its text lines; an optional {"text", "url"} link follows the last line
+    (or stands on its own line when there is no text)."""
+    out = [diamond(it["title"])]
+    lines = [it["text"]] if isinstance(it.get("text"), str) else list(it.get("text", []))
+    link = it.get("link")
+    for i, line in enumerate(lines):
+        extra = ""
+        if link and i == len(lines) - 1:
+            extra = run("  ") + hyperlink(link["text"], link["url"], links)
+        out.append(para(run(line) + extra, after=40, jc="both"))
+    if link and not lines:
+        out.append(para(hyperlink(link["text"], link["url"], links), after=40))
+    return out
+
+
+def section(sec, links=None):
     t = sec["type"]
     out = [heading(sec["heading"])] if sec.get("heading") else []
     if t == "experience":
         out += experience_section(sec["entries"])
     elif t == "diamond":  # achievements, education, memberships, referees
         for it in sec["items"]:
-            out.append(diamond(it["title"]))
-            for line in [it["text"]] if isinstance(it.get("text"), str) else it.get("text", []):
-                out.append(body_text(line))
+            out += diamond_item(it, links)
     elif t == "bullets":
         out += [bullet(b) for b in sec["items"]]
     elif t == "leads":  # e.g. Additional Information: [["Languages","English and Kiswahili"], ...]
@@ -236,10 +289,11 @@ def section(sec):
 
 def build(spec, out_docx):
     """Render a validated CV spec (dict) to a .docx file. Returns the document XML."""
+    links = Links()
     B = [name_block(spec["name"])]
     if spec.get("tagline"):
         B.append(tagline(spec["tagline"]))
-    B.append(contact_line(spec["contacts"], spec.get("linkedin")))
+    B.append(contact_line(spec["contacts"], spec.get("linkedin"), links))
     B.append(divider())
     B.append(heading("PROFESSIONAL PROFILE"))
     for ptxt in spec["profile"] if isinstance(spec["profile"], list) else [spec["profile"]]:
@@ -251,7 +305,7 @@ def build(spec, out_docx):
         B.append(heading("SKILLS SNAPSHOT"))
         B += [label_line(k, v) for k, v in spec["skills"].items()]
     for sec in spec["sections"]:
-        B += section(sec)
+        B += section(sec, links)
 
     sect = (
         '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="274" w:right="1080" w:bottom="936" '
@@ -262,12 +316,14 @@ def build(spec, out_docx):
     head = doc.split("<w:body>")[0]
     xml = head + "<w:body>" + "".join(B) + sect + "</w:body></w:document>"
     rels = zin.read("word/_rels/document.xml.rels").decode("utf-8")
+    extra_rels = links.relationships()
     if spec.get("linkedin"):
-        rels = rels.replace(
-            "</Relationships>",
-            '<Relationship Id="rIdLI" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" '
-            f'Target="{esc(spec["linkedin"])}" TargetMode="External"/></Relationships>',
+        extra_rels = (
+            f'<Relationship Id="rIdLI" Type="{HYPERLINK_REL}" '
+            f'Target="{esc_attr(spec["linkedin"])}" TargetMode="External"/>' + extra_rels
         )
+    if extra_rels:
+        rels = rels.replace("</Relationships>", extra_rels + "</Relationships>")
     with zipfile.ZipFile(out_docx, "w", zipfile.ZIP_DEFLATED) as z:
         for item in zin.infolist():
             if item.filename == "word/document.xml":
